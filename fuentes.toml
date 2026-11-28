@@ -1,0 +1,40 @@
+# Catálogo de fuentes del piloto. descarga.py lee este archivo.
+# Para agregar o quitar una serie, edita aquí; no hace falta tocar el código.
+
+# ---------------------------------------------------------------------------
+# CONSAR: Plataforma Nacional de Datos Abiertos (datos.gob.mx)
+# Licencia: Creative Commons Attribution 4.0. Ligas verificadas el 28 nov 2026.
+# Página de cada base: https://www.datos.gob.mx/dataset/<nombre>
+# ---------------------------------------------------------------------------
+[consar]
+base_url = "https://repodatos.atdt.gob.mx/api_update/consar"
+
+[consar.bases]
+# nombre = "ruta relativa a base_url"
+traspasos_afore_afore            = "traspasos_afore_afore/08_traspasos.csv"            # variable respuesta (central)
+comisiones_siefore               = "comisiones_siefore/06_comisiones.csv"              # explicativa: comisión
+rendimientos_afore               = "rendimientos_afore/10_rendimientos_precio_bolsa.csv" # explicativa: rendimiento
+cuentas_administradas_afore      = "cuentas_administradas_afore/05_cuentas.csv"        # exposición / tamaño
+activos_netos_siefore            = "activos_netos_siefore/07_activos_netos.csv"
+monto_recursos_registrados_afore = "monto_recursos_registrados_afore/09_recursos.csv"
+flujo_recursos_afore             = "flujo_recursos_afore/04_entradas_salidas.csv"
+precios_bolsa_siefore            = "precios_bolsa_siefore/01_precios_bolsa_siefores.csv"
+precios_gestion_siefore          = "precios_gestion_siefore/11_precios_gestion_siefores.csv"
+
+# ---------------------------------------------------------------------------
+# Banxico: Sistema de Información Económica (SIE), API REST v1
+# Token gratuito: https://www.banxico.org.mx/SieAPIRest/service/v1/token
+# Las claves se confirman en la primera corrida: descarga.py guarda los
+# títulos oficiales en data/raw/banxico/_metadatos.json. Revísalos.
+# ---------------------------------------------------------------------------
+[banxico]
+base_url = "https://www.banxico.org.mx/SieAPIRest/service/v1"
+desde = "1997-07-01"   # arranque del SAR
+
+[banxico.series]
+SF43718 = "Tipo de cambio FIX, pesos por dólar (diaria)"
+SF61745 = "Tasa objetivo de Banxico (diaria)"
+SF60648 = "TIIE a 28 días (diaria)"
+SF60633 = "Cetes a 28 días, rendimiento (semanal)"
+SP1     = "INPC, índice general (mensual)"
+SP68257 = "Valor de la UDI (diaria)"

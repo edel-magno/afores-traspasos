@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}          % Computer Modern
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{¿Qué impulsa los traspasos entre Afores?\\\large Apéndice técnico}
+\author{Edel}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Datos}
+% Fuentes, periodo, versión (ver data/raw/manifiesto.csv) y diccionario de variables.
+
+\section{Modelo}
+% Sea $Y_{it}$ el número de traspasos recibidos por la Afore $i$ en el mes $t$.
+% $Y_{it} \sim \mathrm{NegBin}(\mu_{it}, \alpha)$,
+% $\log \mu_{it} = \beta_0 + \beta_1\,\text{rend}_{it} + \beta_2\,\text{com}_{it} + \dots + \log(\text{cuentas}_{it})$.
+
+\section{Validación fuera de muestra}
+
+\section{Sensibilidad y limitaciones}
+
+\end{document}
