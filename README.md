@@ -11,16 +11,19 @@ Caso de estudio con datos públicos de CONSAR y Banxico.
 > administrators (Afores): returns, fees or sales force? A reproducible analysis
 > with public data from CONSAR and Banxico. Given the system-wide total, a Poisson
 > model with fixed effects forecast XXI Banorte's monthly outflows in 2023-2025
-> (out of sample) with a 5.6% mean error, versus 22.9% for a naive rule.
+> (out of sample) with a 5.7% mean monthly error, versus 9.1% for the best naive
+> rule (last year's share). Across all 10 Afores that naive rule wins (9.8% vs 11.9%).
 
 ## Hallazgos
 
 1. **Las salidas de XXI Banorte se pronostican bien, dado el total del sistema.**
    Un modelo Poisson con efectos fijos, entrenado con abril 2015 a diciembre 2022,
    pronosticó las salidas mensuales por traspaso de 2023-2025 (fuera de muestra)
-   con 5.6 % de error promedio; la regla "misma parte que en 2022" se
-   equivocó 22.9 %. El modelo estima qué parte del total le toca a XXI Banorte;
-   el total del sistema no se pronostica aquí.
+   con 5.7 % de error promedio al mes. La mejor regla simple, "cada Afore conserva
+   la parte que tuvo el año anterior", se equivocó 9.1 % (congelada en la parte de
+   2022, 21.8 %). La ventaja viene de que el modelo actualiza cada mes el tamaño de
+   cada Afore. El modelo estima qué parte del total le toca a XXI Banorte; el total
+   del sistema no se pronostica aquí.
 2. **La comisión relativa sí mueve cuentas, pero ya casi no varía.** En 2015-2021,
    0.10 puntos más que el promedio se asocian con ~25 % más salidas (IC 95 %: +7 %
    a +46 %). Sin Azteca y Banamex el intervalo incluye el cero.
@@ -34,21 +37,32 @@ agentes promotores por Afore; son 10 Afores, así que todo se lee como hipótesi
 
 ## Revisión de la validación (28 nov 2026)
 
-Al revisar con más detalle el pronóstico de 2023-2025 (paso 5 del modelo):
+Error relativo (suma de errores absolutos entre la suma de lo real), 2023-2025:
 
-* **El error de Inbursa (68 %) y Profuturo (40 %) es un sesgo, no ruido.** El
-  modelo las sobreestimó los tres años, y a PensionISSSTE la subestimó (−29 %).
-  El efecto fijo de cada Afore resume su comportamiento de 2015 a 2022. Desde
-  2023, la tasa de salida de Profuturo bajó de ~2.3 a ~1.0 por cada mil cuentas
-  al mes, y la de Inbursa de ~5.8 a ~2.3, más que el resto del sistema. El
-  modelo siguió con el patrón viejo. XXI Banorte cambió al ritmo del sistema,
-  por eso su parte se pronosticó bien.
-* **Contra una regla que se actualiza cada año** (la parte del año inmediato
-  anterior), el modelo gana en XXI Banorte (5.6 % vs 10.2 %) pero no en el
-  promedio de las 10 Afores (11.9 % vs 9.8 %). Esa regla usa datos de 2023 y
-  2024 que el modelo, congelado en 2022, no vio.
-* **Siguiente paso:** reentrenar el modelo cada año, dar más peso a los años
-  recientes o dejar que el efecto de cada Afore cambie en el tiempo.
+| Método | 10 Afores | XXI Banorte | Inbursa | Profuturo |
+|---|---|---|---|---|
+| Poisson entrenado 2015-2022 | 11.9 % | 5.6 % | 68.3 % | 40.4 % |
+| Poisson reentrenado cada año | 11.3 % | 5.6 % | 64.2 % | 36.1 % |
+| Poisson entrenado solo con el año anterior | 10.3 % | 8.5 % | 18.4 % | 15.4 % |
+| Regla: parte del año anterior | **9.8 %** | 10.2 % | 16.9 % | 14.1 % |
+| Regla: parte de 2022 | 15.0 % | 22.9 % | 36.7 % | 30.9 % |
+
+En XXI Banorte, con el error promedio de cada mes: modelo 5.7 %, regla del año
+anterior 9.1 %, regla de 2022 21.8 %.
+
+* **En el sistema completo, la regla que se actualiza cada año gana** a todas las
+  versiones del modelo. La comparación original (11.9 % vs 15.0 %) favorecía al
+  modelo porque la regla se quedaba congelada en 2022.
+* **En XXI Banorte el modelo sí aporta** (5.7 % vs 9.1 %). No es por la
+  temporada: el efecto de mes es igual para todas las Afores y se cancela al
+  calcular la parte (sin él, el error es el mismo). Es por el tamaño: con las
+  cuentas de cada Afore fijas en diciembre de 2022, el error sube a 9.0 %.
+* **Inbursa y Profuturo quedaron sobreestimadas los 36 de 36 meses**; XXI Banorte
+  quedó sin sesgo (18 meses arriba, 18 abajo). El efecto fijo de cada Afore
+  promedia 2015-2022, y la tasa de salida de Profuturo bajó de ~2.3 a ~1.0 por cada
+  mil cuentas al mes; la de Inbursa, de ~5.8 a ~2.3. Reentrenar cada año casi no
+  ayuda, porque sigue promediando desde 2015; entrenar solo con el año anterior sí
+  las corrige, pero empeora a XXI Banorte.
 
 ![XXI Banorte: real vs. pronóstico](reporte/figuras/11_xxi_validacion.png)
 
