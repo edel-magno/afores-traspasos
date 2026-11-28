@@ -3,13 +3,33 @@
 **¿Qué impulsa los traspasos entre Afores, y qué tan bien se pueden pronosticar?**
 Caso de estudio con datos públicos de CONSAR y Banxico.
 
+**Resumen de 2 páginas:** [reporte/ejecutivo.pdf](reporte/ejecutivo.pdf) ·
+**Modelo paso a paso:** [notebooks/02_modelo.ipynb](notebooks/02_modelo.ipynb)
+
 > *English summary:* What drives account transfers between Mexican pension fund
 > administrators (Afores): returns, fees or sales force? A reproducible analysis
-> with public data from CONSAR and Banxico. *(Se completa con los hallazgos.)*
+> with public data from CONSAR and Banxico. Given the system-wide total, a Poisson
+> model with fixed effects forecast XXI Banorte's monthly outflows in 2023-2025
+> (out of sample) with a 5.6% mean error, versus 22.9% for a naive rule.
 
 ## Hallazgos
 
-*Pendiente (semana 4).*
+1. **Las salidas de XXI Banorte se pronostican bien, dado el total del sistema.**
+   Un modelo Poisson con efectos fijos, entrenado con abril 2015 a diciembre 2022,
+   pronosticó las salidas mensuales por traspaso de 2023-2025 (fuera de muestra)
+   con 5.6 % de error promedio; la regla "misma parte que el año anterior" se
+   equivocó 22.9 %. El modelo estima qué parte del total le toca a XXI Banorte;
+   el total del sistema no se pronostica aquí.
+2. **La comisión relativa sí mueve cuentas, pero ya casi no varía.** En 2015-2021,
+   0.10 puntos más que el promedio se asocian con ~25 % más salidas (IC 95 %: +7 %
+   a +46 %). Sin Azteca y Banamex el intervalo incluye el cero.
+3. **El rendimiento no muestra un efecto medible en 2020-2025**, lo que indica
+   falta de información, no que no importe.
+4. **XXI Banorte pasó de perder a ganar cuentas:** +42 mil netas en 2024 y +48 mil
+   en 2025.
+
+**Limitaciones:** CONSAR publica cuentas, no pesos; no hay datos públicos de
+agentes promotores por Afore; son 10 Afores, así que todo se lee como hipótesis.
 
 ## Cómo reproducir
 
