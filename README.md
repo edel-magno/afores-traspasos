@@ -4,7 +4,8 @@
 Caso de estudio con datos públicos de CONSAR y Banxico.
 
 **Resumen de 2 páginas:** [reporte/ejecutivo.pdf](reporte/ejecutivo.pdf) ·
-**Modelo paso a paso:** [notebooks/02_modelo.ipynb](notebooks/02_modelo.ipynb)
+**Modelo paso a paso:** [notebooks/02_modelo.ipynb](notebooks/02_modelo.ipynb) ·
+**Guía de estudio completa:** [reporte/guia-estudio.pdf](reporte/guia-estudio.pdf)
 
 > *English summary:* What drives account transfers between Mexican pension fund
 > administrators (Afores): returns, fees or sales force? A reproducible analysis
@@ -17,7 +18,7 @@ Caso de estudio con datos públicos de CONSAR y Banxico.
 1. **Las salidas de XXI Banorte se pronostican bien, dado el total del sistema.**
    Un modelo Poisson con efectos fijos, entrenado con abril 2015 a diciembre 2022,
    pronosticó las salidas mensuales por traspaso de 2023-2025 (fuera de muestra)
-   con 5.6 % de error promedio; la regla "misma parte que el año anterior" se
+   con 5.6 % de error promedio; la regla "misma parte que en 2022" se
    equivocó 22.9 %. El modelo estima qué parte del total le toca a XXI Banorte;
    el total del sistema no se pronostica aquí.
 2. **La comisión relativa sí mueve cuentas, pero ya casi no varía.** En 2015-2021,
@@ -30,6 +31,26 @@ Caso de estudio con datos públicos de CONSAR y Banxico.
 
 **Limitaciones:** CONSAR publica cuentas, no pesos; no hay datos públicos de
 agentes promotores por Afore; son 10 Afores, así que todo se lee como hipótesis.
+
+## Revisión de la validación (28 nov 2026)
+
+Al revisar con más detalle el pronóstico de 2023-2025 (paso 5 del modelo):
+
+* **El error de Inbursa (68 %) y Profuturo (40 %) es un sesgo, no ruido.** El
+  modelo las sobreestimó los tres años, y a PensionISSSTE la subestimó (−29 %).
+  El efecto fijo de cada Afore resume su comportamiento de 2015 a 2022. Desde
+  2023, la tasa de salida de Profuturo bajó de ~2.3 a ~1.0 por cada mil cuentas
+  al mes, y la de Inbursa de ~5.8 a ~2.3, más que el resto del sistema. El
+  modelo siguió con el patrón viejo. XXI Banorte cambió al ritmo del sistema,
+  por eso su parte se pronosticó bien.
+* **Contra una regla que se actualiza cada año** (la parte del año inmediato
+  anterior), el modelo gana en XXI Banorte (5.6 % vs 10.2 %) pero no en el
+  promedio de las 10 Afores (11.9 % vs 9.8 %). Esa regla usa datos de 2023 y
+  2024 que el modelo, congelado en 2022, no vio.
+* **Siguiente paso:** reentrenar el modelo cada año, dar más peso a los años
+  recientes o dejar que el efecto de cada Afore cambie en el tiempo.
+
+![XXI Banorte: real vs. pronóstico](reporte/figuras/11_xxi_validacion.png)
 
 ## Cómo reproducir
 
