@@ -34,6 +34,16 @@ from pathlib import Path
 
 import requests
 
+try:
+    # Usa los certificados de Windows/macOS en lugar de los de certifi. Sin esto,
+    # en algunas computadoras (antivirus o red que revisa HTTPS) falla con
+    # CERTIFICATE_VERIFY_FAILED al conectar con Banxico y datos.gob.mx.
+    import truststore
+
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 RAIZ = Path(__file__).resolve().parents[1]
 RAW = RAIZ / "data" / "raw"
 MANIFIESTO = RAW / "manifiesto.csv"
@@ -167,6 +177,13 @@ def descargar_consar(config: dict, sesion: requests.Session, forzar: bool = Fals
         except Exception as e:  # noqa: BLE001  una base que falla no detiene a las demás
             temporal.unlink(missing_ok=True)
             log.error("CONSAR %-34s falló: %s", nombre, e)
+            respuesta = getattr(e, "response", None)
+            if respuesta is not None and respuesta.status_code == 403:
+                log.error(
+                    "  El servidor bloquea descargas automáticas. Bájalo a mano desde "
+                    "https://www.datos.gob.mx/dataset/%s (botón Descargar) y guárdalo como %s",
+                    nombre, archivo.relative_to(RAIZ),
+                )
             fallidas.append(nombre)
             continue
 

@@ -1,5 +1,6 @@
 # Python 3.11 o más reciente (descarga.py usa tomllib)
 requests>=2.31
+truststore>=0.9   # usa los certificados del sistema operativo (evita CERTIFICATE_VERIFY_FAILED)
 pandas>=2.1
 numpy>=1.26
 duckdb>=1.0
