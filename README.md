@@ -56,6 +56,12 @@ agentes promotores por Afore; son 10 Afores, así que todo se lee como hipótesi
 5. La comisión ya no lo explica (todas cobran ~0.55 % desde 2022). El rendimiento
    de Coppel está entre los últimos desde 2021, pero es hipótesis: el modelo de
    10 Afores no le encontró efecto.
+6. **Los años malos tienen explicación pública:** la "guerra de traspasos" de
+   2017-2019 (−366 mil en 2018), la suspensión de traspasos de CONSAR (dic 2022 a
+   may 2023) y el ciberataque a Coppel de abril 2024: en mayo y junio de 2024
+   Coppel recibió cero traspasos, y le costó ~35-45 mil cuentas.
+
+![Coppel: traspasos mensuales y eventos](reporte/figuras/14_coppel_linea_tiempo.png)
 
 ![Coppel: parte de salidas, entradas y cuentas](reporte/figuras/12_coppel_partes.png)
 
