@@ -58,8 +58,8 @@ agentes promotores por Afore; son 10 Afores, así que todo se lee como hipótesi
    10 Afores no le encontró efecto.
 6. **Los años malos tienen explicación pública:** la "guerra de traspasos" de
    2017-2019 (−366 mil en 2018), la suspensión de traspasos de CONSAR (dic 2022 a
-   may 2023) y el ciberataque a Coppel de abril 2024: en mayo y junio de 2024
-   Coppel recibió cero traspasos, y le costó ~35-45 mil cuentas.
+   may 2023) y una interrupción operativa en mayo-agosto de 2024, en la que
+   Coppel casi no recibió traspasos: ~35-45 mil cuentas recuperables.
 
 ![Coppel: traspasos mensuales y eventos](reporte/figuras/14_coppel_linea_tiempo.png)
 
