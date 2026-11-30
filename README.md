@@ -7,6 +7,9 @@ Caso de estudio con datos públicos de CONSAR y Banxico.
 **Modelo paso a paso:** [notebooks/02_modelo.ipynb](notebooks/02_modelo.ipynb) ·
 **Guía de estudio completa:** [reporte/guia-estudio.pdf](reporte/guia-estudio.pdf)
 
+**Caso Afore Coppel:** [reporte/ejecutivo-coppel.pdf](reporte/ejecutivo-coppel.pdf) ·
+[notebooks/03_coppel.ipynb](notebooks/03_coppel.ipynb)
+
 > *English summary:* What drives account transfers between Mexican pension fund
 > administrators (Afores): returns, fees or sales force? A reproducible analysis
 > with public data from CONSAR and Banxico. Given the system-wide total, a Poisson
@@ -34,6 +37,27 @@ Caso de estudio con datos públicos de CONSAR y Banxico.
 
 **Limitaciones:** CONSAR publica cuentas, no pesos; no hay datos públicos de
 agentes promotores por Afore; son 10 Afores, así que todo se lee como hipótesis.
+
+## Caso Afore Coppel (30 nov 2026)
+
+**¿Por qué pierde cuentas Coppel y cuántas perdería en 2026?**
+
+1. **Pierde porque se le van de más, no porque le lleguen de menos.** De 2015 a
+   2025 perdió 2.4 millones de cuentas netas, más que cualquier Afore. Contra su
+   "parte justa" (su parte de las cuentas del sistema), 96 % de esa pérdida es
+   exceso de salidas: da ~27 % de las salidas del sistema con ~17-19 % de las cuentas.
+2. **Desde 2023 también atrae menos:** recibe 11-15 % de las entradas, unos
+   112 mil traspasos menos al año de lo que le tocaría.
+3. **2026:** si el sistema se mueve como en 2025, perdería ~300 mil cuentas netas
+   (rango 190 a 410 mil): 14 cuentas netas por cada 100 traspasos del sistema.
+4. **Validación 2023-2025:** en salidas, la regla "parte del año anterior" (3 % de
+   error) le gana al Poisson con efectos fijos (5 %). Las entradas no se dejan
+   pronosticar (28-42 % con cualquier método).
+5. La comisión ya no lo explica (todas cobran ~0.55 % desde 2022). El rendimiento
+   de Coppel está entre los últimos desde 2021, pero es hipótesis: el modelo de
+   10 Afores no le encontró efecto.
+
+![Coppel: parte de salidas, entradas y cuentas](reporte/figuras/12_coppel_partes.png)
 
 ## Revisión de la validación (28 nov 2026)
 
@@ -124,9 +148,12 @@ afores-traspasos/
 │   └── limpieza.py
 ├── notebooks/
 │   ├── 01_eda.ipynb
-│   └── 02_modelo.ipynb
+│   ├── 02_modelo.ipynb
+│   └── 03_coppel.ipynb   # caso Afore Coppel
 ├── reporte/
-│   ├── ejecutivo.pdf     # 1–2 páginas para la empresa (pendiente)
+│   ├── ejecutivo.pdf     # 2 páginas, caso XXI Banorte
+│   ├── ejecutivo-coppel.pdf  # 2 páginas, caso Coppel
+│   ├── fuente/           # HTML de los reportes (se imprime a PDF)
 │   └── tecnico.tex       # apéndice matemático
 ├── tests/
 └── requirements.txt
