@@ -5,7 +5,8 @@ Caso de estudio con datos públicos de CONSAR y Banxico.
 
 **Resumen de 2 páginas:** [reporte/ejecutivo.pdf](reporte/ejecutivo.pdf) ·
 **Modelo paso a paso:** [notebooks/02_modelo.ipynb](notebooks/02_modelo.ipynb) ·
-**Guía de estudio completa:** [reporte/guia-estudio.pdf](reporte/guia-estudio.pdf)
+**Guía de estudio completa:** [reporte/guia-estudio.pdf](reporte/guia-estudio.pdf) ·
+**Guía de todos los proyectos (Python, SQL, Power BI y Excel):** [reporte/guia-completa.pdf](reporte/guia-completa.pdf)
 
 **Caso Afore Coppel:** [reporte/ejecutivo-coppel.pdf](reporte/ejecutivo-coppel.pdf) ·
 [notebooks/03_coppel.ipynb](notebooks/03_coppel.ipynb)
@@ -181,6 +182,7 @@ afores-traspasos/
 ├── reporte/
 │   ├── ejecutivo.pdf     # 2 páginas, caso XXI Banorte
 │   ├── ejecutivo-coppel.pdf  # 2 páginas, caso Coppel
+│   ├── guia-completa.pdf # guía de todo, desde cero (97 págs)
 │   ├── fuente/           # HTML de los reportes (se imprime a PDF)
 │   └── tecnico.tex       # apéndice matemático
 ├── tests/
