@@ -10,6 +10,8 @@ Caso de estudio con datos públicos de CONSAR y Banxico.
 **Caso Afore Coppel:** [reporte/ejecutivo-coppel.pdf](reporte/ejecutivo-coppel.pdf) ·
 [notebooks/03_coppel.ipynb](notebooks/03_coppel.ipynb)
 
+**Consultas SQL:** [notebooks/04_sql.ipynb](notebooks/04_sql.ipynb)
+
 > *English summary:* What drives account transfers between Mexican pension fund
 > administrators (Afores): returns, fees or sales force? A reproducible analysis
 > with public data from CONSAR and Banxico. Given the system-wide total, a Poisson
@@ -64,6 +66,25 @@ agentes promotores por Afore; son 10 Afores, así que todo se lee como hipótesi
 ![Coppel: traspasos mensuales y eventos](reporte/figuras/14_coppel_linea_tiempo.png)
 
 ![Coppel: parte de salidas, entradas y cuentas](reporte/figuras/12_coppel_partes.png)
+
+## SQL (3 dic 2026)
+
+**Las mismas preguntas, respondidas con SQL:** [notebooks/04_sql.ipynb](notebooks/04_sql.ipynb).
+Carga las tablas limpias de traspasos y cuentas en SQLite (`sqlite3`, incluido en
+Python) con un esquema de nombres claros y llave primaria, y responde seis preguntas:
+
+| Pregunta | SQL |
+|---|---|
+| Salidas y entradas por Afore y año | `GROUP BY` |
+| Traspasos netos por Afore, 2015-2025 | `GROUP BY` + `ORDER BY` |
+| Salidas por cada 1,000 cuentas (dic. del año anterior) | `JOIN` |
+| Parte de cada Afore en las salidas del sistema, mes a mes | `SUM() OVER (PARTITION BY ...)` |
+| Los 10 meses con más salidas del sistema | `ORDER BY` + `LIMIT` |
+| Coppel: parte de salidas vs. parte de cuentas | `WITH` (CTE) + ventana |
+
+Dos comprobaciones contra pandas dan el mismo resultado: Coppel perdió 2.40 millones
+de cuentas netas en 2015-2025, y de 2017 a 2025 dio en promedio 27.2 % de las
+salidas del sistema con 17.5 % de las cuentas.
 
 ## Revisión de la validación (28 nov 2026)
 
@@ -155,7 +176,8 @@ afores-traspasos/
 ├── notebooks/
 │   ├── 01_eda.ipynb
 │   ├── 02_modelo.ipynb
-│   └── 03_coppel.ipynb   # caso Afore Coppel
+│   ├── 03_coppel.ipynb   # caso Afore Coppel
+│   └── 04_sql.ipynb      # las preguntas en SQL (SQLite)
 ├── reporte/
 │   ├── ejecutivo.pdf     # 2 páginas, caso XXI Banorte
 │   ├── ejecutivo-coppel.pdf  # 2 páginas, caso Coppel
