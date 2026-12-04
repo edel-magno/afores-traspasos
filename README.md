@@ -12,6 +12,8 @@ Caso de estudio con datos públicos de CONSAR y Banxico.
 
 **Consultas SQL:** [notebooks/04_sql.ipynb](notebooks/04_sql.ipynb)
 
+**Asesores previsionales y traspasos:** [notebooks/05_asesores.ipynb](notebooks/05_asesores.ipynb)
+
 > *English summary:* What drives account transfers between Mexican pension fund
 > administrators (Afores): returns, fees or sales force? A reproducible analysis
 > with public data from CONSAR and Banxico. Given the system-wide total, a Poisson
@@ -38,7 +40,8 @@ Caso de estudio con datos públicos de CONSAR y Banxico.
    en 2025.
 
 **Limitaciones:** CONSAR publica cuentas, no pesos; no hay datos públicos de
-agentes promotores por Afore; son 10 Afores, así que todo se lee como hipótesis.
+agentes promotores por Afore antes de 2023 (los asesores previsionales, desde
+2023, se analizan en el notebook 05); son 10 Afores, así que todo se lee como hipótesis.
 
 ## Caso Afore Coppel (30 nov 2026)
 
@@ -85,6 +88,34 @@ Python) con un esquema de nombres claros y llave primaria, y responde seis pregu
 Dos comprobaciones contra pandas dan el mismo resultado: Coppel perdió 2.40 millones
 de cuentas netas en 2015-2025, y de 2017 a 2025 dio en promedio 27.2 % de las
 salidas del sistema con 17.5 % de las cuentas.
+
+## Asesores previsionales (4 dic 2026)
+
+**¿Las Afores con más asesores previsionales atraen más traspasos?** Desde enero de
+2023 CONSAR publica cuántos asesores tiene cada Afore (SISET, cd=398). Con eso, por
+primera vez se puede medir la fuerza de ventas con datos públicos.
+Notebook: [notebooks/05_asesores.ipynb](notebooks/05_asesores.ipynb).
+
+1. **Fuera de Azteca, más asesores se asocian con más traspasos recibidos.** Con una
+   binomial negativa con efectos fijos de Afore y de mes (cada Afore contra sí misma),
+   10 % más asesores van con ~5.6 % más entradas (elasticidad 0.57, IC 95 %: 0.32 a
+   0.82). No depende de una sola Afore (0.53 a 0.69 quitando una a la vez), y los
+   asesores *futuros* no "explican" los traspasos de hoy (prueba placebo).
+2. **Azteca es la excepción:** pasó de ~200 a ~7 mil asesores (un tercio del sistema)
+   y su parte de los traspasos recibidos bajó de 23 % a 15 %. Con ella incluida, el
+   efecto desaparece. Hipótesis: para Azteca el número de asesores registrados no
+   refleja su capacidad real de venta.
+3. **La productividad varía mucho:** en 2025-2026, de ~2 traspasos recibidos por
+   asesor al mes (Inbursa) a ~18 (Banamex); XXI Banorte, ~14.
+4. **En XXI Banorte**, 10 % más asesores (~185) se asociaría con ~1,500 traspasos
+   recibidos más al mes (rango 800 a 2,200), unos 8 por asesor nuevo. Falta el costo
+   por asesor y el valor por cuenta para saber si conviene.
+
+Son 10 Afores y 46 meses: todo se lee como hipótesis, no como causa comprobada.
+
+![Asesores vs. traspasos recibidos](reporte/figuras/16_asesores_vs_recibidos.png)
+
+![Elasticidad de los traspasos a los asesores](reporte/figuras/19_elasticidad_asesores.png)
 
 ## Revisión de la validación (28 nov 2026)
 
@@ -157,6 +188,9 @@ agregar una serie basta con editar ese archivo.
   (licencia CC BY 4.0): traspasos Afore–Afore, comisiones, rendimientos,
   cuentas administradas, activos netos, recursos registrados, entradas y
   salidas, precios de bolsa y de gestión de las SIEFORE.
+* **CONSAR SISET** ([consar.gob.mx/gobmx/aplicativo/siset](https://www.consar.gob.mx/gobmx/aplicativo/siset/Series.aspx?cd=398&siset=0)),
+  exportado el 4 dic 2026: asesores previsionales (cd=398), traspasos
+  (cd=9) y trabajadores registrados (cd=10), en `data/siset/`.
 * **Banxico SIE**, por su [API REST](https://www.banxico.org.mx/SieAPIRest/service/v1/)
   con [token gratuito](https://www.banxico.org.mx/SieAPIRest/service/v1/token):
   tipo de cambio FIX, tasa objetivo, TIIE 28, Cetes 28, INPC y UDI.
@@ -169,6 +203,7 @@ afores-traspasos/
 ├── fuentes.toml          # catálogo de fuentes y series
 ├── data/
 │   ├── raw/              # descargas originales (no se editan)
+│   ├── siset/            # asesores, traspasos y registrados del SISET (ene 2022 - oct 2026)
 │   └── processed/        # datos limpios + diccionario.csv
 ├── src/
 │   ├── descarga.py       # baja los datos de las fuentes
@@ -177,7 +212,8 @@ afores-traspasos/
 │   ├── 01_eda.ipynb
 │   ├── 02_modelo.ipynb
 │   ├── 03_coppel.ipynb   # caso Afore Coppel
-│   └── 04_sql.ipynb      # las preguntas en SQL (SQLite)
+│   ├── 04_sql.ipynb      # las preguntas en SQL (SQLite)
+│   └── 05_asesores.ipynb # asesores previsionales vs. traspasos
 ├── reporte/
 │   ├── ejecutivo.pdf     # 2 páginas, caso XXI Banorte
 │   ├── ejecutivo-coppel.pdf  # 2 páginas, caso Coppel
@@ -190,4 +226,5 @@ afores-traspasos/
 ## Limitaciones
 
 Solo datos públicos y agregados. No hay información de cuentahabientes
-individuales ni de la fuerza de ventas interna de cada Afore.
+individuales ni de la fuerza de ventas interna de cada Afore (solo el número de asesores
+previsionales, desde 2023).
